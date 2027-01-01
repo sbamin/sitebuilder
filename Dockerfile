@@ -17,7 +17,7 @@ ARG DART_SASS_VERSION=1.108.2
 FROM golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d AS go
 
 #### Builder: gems, python venv, hugo, dart-sass ####
-FROM ruby:3.3.13-trixie@sha256:fb47256a33515bb6a0d067529ff50042cb5a99c6675e1417c1d09e70dd13b439 AS builder
+FROM ruby:3.3.14-trixie@sha256:8a8d748085995df984541049220191b95ee4cdf295dca02fef2dfaaeba4b3cd8 AS builder
 
 ARG TARGETARCH
 ARG HUGO_VERSION
@@ -82,7 +82,7 @@ mv /opt/dart-sass /opt/dart/bin
 EOF
 
 #### Final image ####
-FROM ruby:3.3.13-slim-trixie@sha256:db3ad6dd68a886d51a187fb9bf486052f2976cdbe3b750169c25092aba1297fa
+FROM ruby:3.3.14-slim-trixie@sha256:235852a5d3529a82660db16a96a8fb0360674bda461c2a031ade70a390da2039
 
 ARG SITEBUILDER_VERSION
 
